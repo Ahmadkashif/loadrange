@@ -1,0 +1,25 @@
+[project]
+name = "loadrange"
+version = "0.1.0"
+description = "Ten-year peak electricity demand forecasts with honest ranges"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Ahmad Kashif" }]
+dependencies = ["polars>=1.20"]
+
+[project.scripts]
+loadrange = "loadrange.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/loadrange"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
